@@ -1,6 +1,7 @@
 package main
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"sort"
@@ -14,6 +15,10 @@ type Crates struct {
 }
 
 func main() {
+
+	part := flag.Int("part", 1, "part to run")
+	flag.Parse()
+
 	data, err := os.ReadFile("day1/input.txt")
 	if err != nil {
 		panic(err)
@@ -42,8 +47,16 @@ func main() {
 	})
 
 	var result int = 1
-	for _, crate := range CratesSlice[0:3] {
-		result *= crate.Id
+
+	switch *part {
+	case 1:
+		for _, crate := range CratesSlice[:3] {
+			result *= crate.Id
+		}
+	case 2:
+		for _, crate := range CratesSlice[len(CratesSlice)-3:] {
+			result *= crate.Id
+		}
 	}
 
 	fmt.Println(result)

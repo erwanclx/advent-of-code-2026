@@ -1,4 +1,4 @@
 # Advent Of Code 2026 🎅
 
 - [x] Day 1 Part 1
-- [ ] Day 1 Part 2
+- [X] Day 1 Part 2
